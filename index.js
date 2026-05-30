@@ -1,0 +1,49 @@
+const express = require('express');
+const axios = require('axios');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const COC_API = 'https://api.clashofclans.com/v1';
+const TOKEN = process.env.COC_TOKEN;
+
+app.get('/clan', async (req, res) => {
+  try {
+    const tag = '%23P9P2RRG'; // #P9P2RRG encodado
+    const response = await axios.get(`${COC_API}/clans/${tag}`, {
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    });
+    res.json(response.data);
+  } catch (err) {
+    res.status(err.response?.status || 500).json({ error: err.message });
+  }
+});
+
+app.get('/clan/members', async (req, res) => {
+  try {
+    const tag = '%23P9P2RRG';
+    const response = await axios.get(`${COC_API}/clans/${tag}/members`, {
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    });
+    res.json(response.data);
+  } catch (err) {
+    res.status(err.response?.status || 500).json({ error: err.message });
+  }
+});
+
+app.get('/clan/warlog', async (req, res) => {
+  try {
+    const tag = '%23P9P2RRG';
+    const response = await axios.get(`${COC_API}/clans/${tag}/warlog`, {
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    });
+    res.json(response.data);
+  } catch (err) {
+    res.status(err.response?.status || 500).json({ error: err.message });
+  }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Proxy rodando na porta ${PORT}`));
