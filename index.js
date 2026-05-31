@@ -60,4 +60,18 @@ app.get('/myip', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+app.get('/clan/currentwar', async (req, res) => {
+  try {
+    const tag = '%23P9P2RRG'
+    const response = await axios.get(`${COC_API}/clans/${tag}/currentwar`, {
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    })
+    res.json(response.data)
+  } catch (err) {
+    res.status(err.response?.status || 500).json({
+      error: err.message,
+      details: err.response?.data
+    })
+  }
+})
 app.listen(PORT, () => console.log(`Proxy rodando na porta ${PORT}`));
