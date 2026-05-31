@@ -47,3 +47,8 @@ app.get('/clan/warlog', async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Proxy rodando na porta ${PORT}`));
+
+app.get('/myip', async (req, res) => {
+  const response = await axios.get('https://api.ipify.org?format=json');
+  res.json(response.data);
+});
