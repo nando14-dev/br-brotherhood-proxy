@@ -11,13 +11,16 @@ const TOKEN = process.env.COC_TOKEN;
 
 app.get('/clan', async (req, res) => {
   try {
-    const tag = '%23P9P2RRG'; // #P9P2RRG encodado
+    const tag = '%23P9P2RRG';
     const response = await axios.get(`${COC_API}/clans/${tag}`, {
       headers: { Authorization: `Bearer ${TOKEN}` }
     });
     res.json(response.data);
   } catch (err) {
-    res.status(err.response?.status || 500).json({ error: err.message });
+    res.status(err.response?.status || 500).json({ 
+      error: err.message,
+      details: err.response?.data
+    });
   }
 });
 
@@ -29,7 +32,10 @@ app.get('/clan/members', async (req, res) => {
     });
     res.json(response.data);
   } catch (err) {
-    res.status(err.response?.status || 500).json({ error: err.message });
+    res.status(err.response?.status || 500).json({ 
+      error: err.message,
+      details: err.response?.data
+    });
   }
 });
 
@@ -41,14 +47,17 @@ app.get('/clan/warlog', async (req, res) => {
     });
     res.json(response.data);
   } catch (err) {
-    res.status(err.response?.status || 500).json({ error: err.message });
+    res.status(err.response?.status || 500).json({ 
+      error: err.message,
+      details: err.response?.data
+    });
   }
 });
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Proxy rodando na porta ${PORT}`));
 
 app.get('/myip', async (req, res) => {
   const response = await axios.get('https://api.ipify.org?format=json');
   res.json(response.data);
 });
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Proxy rodando na porta ${PORT}`));
