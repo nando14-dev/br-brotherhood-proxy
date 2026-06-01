@@ -75,3 +75,29 @@ app.get('/clan/currentwar', async (req, res) => {
   }
 })
 app.listen(PORT, () => console.log(`Proxy rodando na porta ${PORT}`));
+
+// Grupo da CWL (times e membros)
+app.get('/clan/cwl', async (req, res) => {
+  try {
+    const tag = '%23P9P2RRG'
+    const response = await axios.get(`${COC_API}/clans/${tag}/currentwar/leaguegroup`, {
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    })
+    res.json(response.data)
+  } catch (err) {
+    res.status(err.response?.status || 500).json({ error: err.message, details: err.response?.data })
+  }
+})
+
+// Guerra específica da CWL por tag
+app.get('/clan/cwl/war/:warTag', async (req, res) => {
+  try {
+    const warTag = req.params.warTag.replace('#', '%23')
+    const response = await axios.get(`${COC_API}/clanwarleagues/wars/${warTag}`, {
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    })
+    res.json(response.data)
+  } catch (err) {
+    res.status(err.response?.status || 500).json({ error: err.message, details: err.response?.data })
+  }
+})
